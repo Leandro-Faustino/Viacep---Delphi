@@ -41,6 +41,7 @@ type
     procedure AtualizarResultado(const AEndereco: TEndereco);
   public
     constructor Create(AOwner: TComponent); override;
+    destructor Destroy; override;
   end;
 
 var
@@ -179,6 +180,13 @@ begin
   MemoLog.Color := $00FBFBFB;
 
   FUseCase := GlobalContainer.Resolve<IConsultaCEPUseCase>;
+end;
+
+destructor TFormMain.Destroy;
+begin
+  if Assigned(FUseCase) then
+    FUseCase.Cancelar;
+  inherited Destroy;
 end;
 
 procedure TFormMain.AddLog(const ATexto: string);

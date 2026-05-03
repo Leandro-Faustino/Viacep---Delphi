@@ -55,8 +55,18 @@ begin
 end;
 
 procedure TConsultaCEPUseCase.Cancelar;
+var
+  LTask: ITask;
 begin
-  CancelarTaskAnterior;
+  Inc(FSequencia);
+  LTask := FTaskAtual;
+  if Assigned(LTask) then
+  begin
+    if LTask.Status = TTaskStatus.Running then
+      LTask.Cancel;
+    LTask.Wait;
+  end;
+  FTaskAtual := nil;
 end;
 
 procedure TConsultaCEPUseCase.CancelarTaskAnterior;
@@ -115,6 +125,8 @@ begin
           TThread.Queue(nil,
             procedure
             begin
+              if LSequencia <> FSequencia then
+                Exit;
               if Assigned(AOnLog) then
                 AOnLog(LLogGateway);
               if Assigned(AOnErro) then
@@ -171,6 +183,8 @@ begin
           TThread.Queue(nil,
             procedure
             begin
+              if LSequencia <> FSequencia then
+                Exit;
               if Assigned(AOnLog) then
                 AOnLog(LMensagemErro);
               if Assigned(AOnErro) then
