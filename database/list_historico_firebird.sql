@@ -1,0 +1,20 @@
+CONNECT 'C:\Users\Leand\OneDrive\Documentos\Embarcadero\Studio\Projects\delphi\ViaCEPExplorer\database\viacep.fdb'
+USER 'SYSDBA'
+PASSWORD 'masterkey';
+
+SET LIST ON;
+
+SELECT COUNT(*) AS TOTAL FROM HISTORICO;
+
+SELECT FIRST 10
+  ID,
+  CEP,
+  LOGRADOURO,
+  BAIRRO,
+  LOCALIDADE,
+  UF,
+  DATA_CONSULTA
+FROM HISTORICO
+ORDER BY DATA_CONSULTA DESC;
+
+QUIT;

@@ -1,0 +1,96 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{B481D48C-E87D-48D6-A9D3-53F9778C6EAA}</ProjectGuid>
+        <ProjectVersion>20.1</ProjectVersion>
+        <FrameworkType>VCL</FrameworkType>
+        <MainSource>ViaCEPExplorer.dpr</MainSource>
+        <Base>True</Base>
+        <Config Condition="'$(Config)'==''">Base</Config>
+        <Platform Condition="'$(Platform)'==''">Win32</Platform>
+        <TargetedPlatforms>135171</TargetedPlatforms>
+        <AppType>Application</AppType>
+        <ProjectName Condition="'$(ProjectName)'==''">ViaCEPExplorer</ProjectName>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Config)'=='Base' or '$(Base)'!=''">
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="('$(Platform)'=='OSX64' and '$(Base)'=='true') or '$(Base_OSX64)'!=''">
+        <Base_OSX64>true</Base_OSX64>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="('$(Platform)'=='OSXARM64' and '$(Base)'=='true') or '$(Base_OSXARM64)'!=''">
+        <Base_OSXARM64>true</Base_OSXARM64>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="('$(Platform)'=='Win32' and '$(Base)'=='true') or '$(Base_Win32)'!=''">
+        <Base_Win32>true</Base_Win32>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="('$(Platform)'=='Win64' and '$(Base)'=='true') or '$(Base_Win64)'!=''">
+        <Base_Win64>true</Base_Win64>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Base)'!=''">
+        <SanitizedProjectName>ViaCEPExplorer</SanitizedProjectName>
+        <DCC_Namespace>System;Winapi;Xml;Data;Datasnap;Web;Soap;Vcl;FireDAC;REST;$(DCC_Namespace)</DCC_Namespace>
+        <DCC_UnitSearchPath>src\domain;src\application;src\infrastructure;src\presentation;src\composition;C:\Componentes\spring4d\Source;C:\Componentes\spring4d\Source\Base;C:\Componentes\spring4d\Source\Base\Collections;C:\Componentes\spring4d\Source\Base\Logging;C:\Componentes\spring4d\Source\Base\Patches;C:\Componentes\spring4d\Source\Base\Patterns;C:\Componentes\spring4d\Source\Core\Container;C:\Componentes\spring4d\Source\Core\Interception;C:\Componentes\spring4d\Source\Core\Logging;C:\Componentes\spring4d\Source\Core\Services;C:\Componentes\spring4d\Source\Extensions\Utils;$(DCC_UnitSearchPath)</DCC_UnitSearchPath>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Base_OSX64)'!=''">
+        <BT_BuildType>Debug</BT_BuildType>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Base_OSXARM64)'!=''">
+        <BT_BuildType>Debug</BT_BuildType>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Base_Win32)'!=''">
+        <BT_BuildType>Debug</BT_BuildType>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Base_Win64)'!=''">
+        <BT_BuildType>Debug</BT_BuildType>
+    </PropertyGroup>
+    <ItemGroup>
+        <DelphiCompile Include="$(MainSource)">
+            <MainSource>MainSource</MainSource>
+        </DelphiCompile>
+        <DCCReference Include="src\composition\ViaCEP.Composition.Registration.pas"/>
+        <DCCReference Include="src\domain\ViaCEP.Domain.Attributes.pas"/>
+        <DCCReference Include="src\domain\ViaCEP.Domain.Entities.pas"/>
+        <DCCReference Include="src\domain\ViaCEP.Domain.Interfaces.pas"/>
+        <DCCReference Include="src\domain\ViaCEP.Domain.Validators.pas"/>
+        <DCCReference Include="src\application\ViaCEP.App.ConsultaCEP.pas"/>
+        <DCCReference Include="src\application\ViaCEP.App.ExportacaoCSV.pas"/>
+        <DCCReference Include="src\infrastructure\ViaCEP.Infra.HttpGateway.pas"/>
+        <DCCReference Include="src\infrastructure\ViaCEP.Infra.BrasilApiGateway.pas"/>
+        <DCCReference Include="src\infrastructure\ViaCEP.Infra.FallbackGateway.pas"/>
+        <DCCReference Include="src\infrastructure\ViaCEP.Infra.Repository.pas"/>
+        <DCCReference Include="src\infrastructure\ViaCEP.Infra.JsonMapper.pas"/>
+        <DCCReference Include="src\presentation\ViaCEP.View.Main.pas"/>
+        <DCCReference Include="src\presentation\ViaCEP.View.Historico.pas"/>
+        <BuildConfiguration Include="Base">
+            <Key>Base</Key>
+        </BuildConfiguration>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Delphi.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Delphi.Personality>
+                <Source>
+                    <Source Name="MainSource">ViaCEPExplorer.dpr</Source>
+                </Source>
+            </Delphi.Personality>
+            <Platforms>
+                <Platform value="OSX64">True</Platform>
+                <Platform value="OSXARM64">True</Platform>
+                <Platform value="Win32">True</Platform>
+                <Platform value="Win64">True</Platform>
+            </Platforms>
+        </BorlandProject>
+        <ProjectFileVersion>12</ProjectFileVersion>
+    </ProjectExtensions>
+    <Import Project="$(BDS)\Bin\CodeGear.Delphi.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Delphi.Targets')"/>
+    <Import Project="$(APPDATA)\Embarcadero\$(BDSAPPDATABASEDIR)\$(PRODUCTVERSION)\UserTools.proj" Condition="Exists('$(APPDATA)\Embarcadero\$(BDSAPPDATABASEDIR)\$(PRODUCTVERSION)\UserTools.proj')"/>
+</Project>

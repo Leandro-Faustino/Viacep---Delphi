@@ -1,0 +1,36 @@
+# Delphi build output
+Win32/
+Win64/
+Debug/
+Release/
+__history/
+__recovery/
+
+# Delphi local/generated files
+*.dcu
+*.exe
+*.dll
+*.bpl
+*.map
+*.tds
+*.identcache
+*.dproj.local
+*.stat
+*.res
+*.local
+
+# Firebird database files
+*.fdb
+*.fbk
+*.lck
+
+# IDE/editor
+.vs/
+.idea/
+.vscode/
+*.swp
+*.tmp
+
+# OS
+Thumbs.db
+Desktop.ini

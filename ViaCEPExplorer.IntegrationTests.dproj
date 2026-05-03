@@ -1,0 +1,24 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <ProjectGuid>{91A3D18A-BF43-459C-8242-2917CB9BE0F5}</ProjectGuid>
+    <ProjectVersion>18.8</ProjectVersion>
+    <MainSource>ViaCEPExplorer.IntegrationTests.dpr</MainSource>
+    <FrameworkType>VCL</FrameworkType>
+    <Base>True</Base>
+    <Config Condition="'$(Config)'==''">Debug</Config>
+    <Platform Condition="'$(Platform)'==''">Win32</Platform>
+    <TargetedPlatforms>3</TargetedPlatforms>
+    <AppType>Console</AppType>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Base)'!=''">
+    <DCC_Namespace>System;Winapi;Xml;Data;Datasnap;Web;Soap;Vcl;FireDAC;REST;$(DCC_Namespace)</DCC_Namespace>
+    <DCC_UnitSearchPath>tests;src\domain;src\infrastructure;C:\Componentes\spring4d\Source;C:\Componentes\spring4d\Source\Base;C:\Componentes\spring4d\Source\Base\Collections;C:\Componentes\spring4d\Source\Base\Logging;C:\Componentes\spring4d\Source\Base\Patches;C:\Componentes\spring4d\Source\Base\Patterns;C:\Componentes\spring4d\Source\Core\Container;C:\Componentes\spring4d\Source\Core\Interception;C:\Componentes\spring4d\Source\Core\Logging;C:\Componentes\spring4d\Source\Core\Services;C:\Componentes\spring4d\Source\Extensions\Utils;$(DCC_UnitSearchPath)</DCC_UnitSearchPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <DelphiCompile Include="$(MainSource)">
+      <MainSource>MainSource</MainSource>
+    </DelphiCompile>
+    <DCCReference Include="tests\ViaCEP.Tests.Infra.FirebirdFixture.pas"/>
+    <DCCReference Include="tests\ViaCEP.Tests.Integration.Repository.pas"/>
+  </ItemGroup>
+</Project>
